@@ -2,7 +2,7 @@
 # $XDG_CONFIG_HOME/k9s/plugins.yaml
 plugins:
 
-  get-all-namespace2:
+  get-all-namespace:
     shortCut: Shift-D
     confirm: false
     description: get-all
