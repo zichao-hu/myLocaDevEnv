@@ -2,25 +2,33 @@
 # $XDG_CONFIG_HOME/k9s/plugins.yaml
 plugins:
 
-  # Defines a plugin to provide a `ctrl-l` shortcut to tail the logs while in pod view.
-  fred:
-    # Define a mnemonic to invoke the plugin
-    shortCut: Ctrl-L
-    # What will be shown on the K9s menu
-    description: Pod logs
-    # Collections of views that support this shortcut. (You can use `all`)
+  get-all-namespace2:
+    shortCut: Shift-D
+    confirm: false
+    description: get-all
     scopes:
-    - po
-    # The command to run upon invocation. Can use Krew plugins here too!
-    command: kubectl
-    # Whether or not to run the command in background mode
+      - all
+    command: sh
     background: false
-    # Defines the command arguments
     args:
-    - logs
-    - -f
-    - $NAME
-    - -n
-    - $NAMESPACE
-    - --context
-    - $CONTEXT
+      - -c
+      - "kubectl get all --context $CONTEXT -n $NAMESPACE | less -K"
+
+  reconcile-cluster:
+    shortCut: Ctrl-L
+    confirm: true
+    description: force reconcile
+    scopes:
+      - clusters
+    command: kubectl
+    background: true
+    args:
+      - annotate
+      - cluster  
+      - $NAME
+      - force-reconcile=$RANDOM
+      - --overwrite
+      - -n
+      - $NAMESPACE
+      - --context
+      - $CONTEXT
