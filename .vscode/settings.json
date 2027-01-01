@@ -1,0 +1,11 @@
+// TODO: sync with other devices
+{
+    "workbench.colorTheme": "Dark Modern",
+    "window.zoomLevel": 1,
+    "gitlens.graph.layout": "editor",
+    "git.openRepositoryInParentFolders": "never",
+    "git.confirmSync": false,
+    "explorer.confirmDragAndDrop": false,
+    "explorer.confirmDelete": false,
+    "files.insertFinalNewline": true
+}
